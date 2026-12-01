@@ -1,0 +1,63 @@
+name: 'AuditDeck Codebase & Secret Audit'
+author: 'danielneuron'
+description: 'Zero-dep 5-pillar repository health scorecard, secret hygiene scanner, PR annotations & handover PDF report.'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  path:
+    description: 'Path inside the workspace to audit'
+    required: false
+    default: '.'
+  min-score:
+    description: 'Fail workflow if overall 5-pillar health score (0-100) is below this threshold (0 disables gate)'
+    required: false
+    default: '0'
+  fail-on-secrets:
+    description: 'Fail workflow if any CRITICAL or HIGH hardcoded secret or key finding is detected'
+    required: false
+    default: 'false'
+  pdf-out:
+    description: 'Optional output file path for the Executive PDF audit report (e.g. audit-report.pdf)'
+    required: false
+    default: ''
+  csv-out:
+    description: 'Optional output file path for the CSV remediation register (e.g. audit-findings.csv)'
+    required: false
+    default: ''
+  md-out:
+    description: 'Optional output file path for the full Markdown audit report (e.g. audit-report.md)'
+    required: false
+    default: ''
+  json-out:
+    description: 'Optional output file path for the raw JSON audit report (e.g. audit-report.json)'
+    required: false
+    default: ''
+  agency-name:
+    description: 'Organization or agency name shown on PDF cover page'
+    required: false
+    default: ''
+  client-name:
+    description: 'Repository or client label shown in the audit report'
+    required: false
+    default: ''
+  license-key:
+    description: 'Optional AuditDeck Pro/Agency license key for unwatermarked 3-page PDF with 30-day roadmap & sign-off'
+    required: false
+    default: ''
+outputs:
+  score:
+    description: 'Overall 5-pillar health score (0-100)'
+  grade:
+    description: 'Overall letter grade (A, B, C, D, or F)'
+  critical:
+    description: 'Count of CRITICAL findings'
+  high:
+    description: 'Count of HIGH findings'
+  secrets-found:
+    description: 'Count of CRITICAL/HIGH security & secret hygiene findings'
+  pdf-path:
+    description: 'Resolved path to the generated PDF report, if pdf-out was configured'
+runs:
+  using: 'node20'
+  main: 'dist/action.cjs'
